@@ -38,6 +38,18 @@ services:
       - ../backend/seed/departments/energy_resources_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/21-energy_resources_engineering_abeek_rules.sql:ro
       - ../backend/seed/departments/energy_resources_engineering/msc.sql:/docker-entrypoint-initdb.d/22-energy_resources_engineering_msc.sql:ro
       - ../backend/seed/departments/energy_resources_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/23-energy_resources_engineering_curriculum.sql:ro
+      - ../backend/seed/departments/mechanical_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/24-mechanical_engineering_abeek_rules.sql:ro
+      - ../backend/seed/departments/mechanical_engineering/msc.sql:/docker-entrypoint-initdb.d/25-mechanical_engineering_msc.sql:ro
+      - ../backend/seed/departments/mechanical_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/26-mechanical_engineering_curriculum.sql:ro
+      - ../backend/seed/departments/aerospace_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/27-aerospace_engineering_abeek_rules.sql:ro
+      - ../backend/seed/departments/aerospace_engineering/msc.sql:/docker-entrypoint-initdb.d/28-aerospace_engineering_msc.sql:ro
+      - ../backend/seed/departments/aerospace_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/29-aerospace_engineering_curriculum.sql:ro
+      - ../backend/seed/departments/nuclear_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/30-nuclear_engineering_abeek_rules.sql:ro
+      - ../backend/seed/departments/nuclear_engineering/msc.sql:/docker-entrypoint-initdb.d/31-nuclear_engineering_msc.sql:ro
+      - ../backend/seed/departments/nuclear_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/32-nuclear_engineering_curriculum.sql:ro
+      - ../backend/seed/departments/ai_robotics_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/33-ai_robotics_engineering_abeek_rules.sql:ro
+      - ../backend/seed/departments/ai_robotics_engineering/bsm.sql:/docker-entrypoint-initdb.d/34-ai_robotics_engineering_bsm.sql:ro
+      - ../backend/seed/departments/ai_robotics_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/35-ai_robotics_engineering_curriculum.sql:ro
     # MySQL charset — 서버 옵션만 허용 (아래 2개만)
     command:
       - --character-set-server=utf8mb4
@@ -77,7 +89,7 @@ services:
       SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-app}
       SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-app}
       AI_SERVER_URL: http://ai:8000
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:*,http://127.0.0.1:*,http://192.168.*.*:*,http://10.*.*.*:*,http://172.*.*.*:*}
     depends_on:
       db:
         condition: service_healthy
