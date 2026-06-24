@@ -59,6 +59,23 @@ docker compose up --build
 docker compose up db
 ```
 
+## DB 문제 해결
+
+MySQL이 재시작 루프에 빠지면:
+
+```bash
+./reset-db.sh
+```
+
+이것만 실행하면 됨. 볼륨 삭제 → 재생성 → 시드 자동 적용.
+
+## ⚠️ 절대 하면 안 되는 것
+
+- `docker-compose.yml` MySQL `command`에 세션 옵션 넣기
+  (`character-set-client`, `character-set-connection`, `character-set-results`)
+- `down -v` 없이 charset 옵션 변경 후 재시작
+  (기존 볼륨과 충돌하여 크래시)
+
 ## Git
 
 이 폴더만 독립 레포 — `infra/` 안에서 `git push`.

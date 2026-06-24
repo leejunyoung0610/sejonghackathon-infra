@@ -20,7 +20,15 @@ services:
       - ../backend/seed/departments/computer_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/03-computer_engineering_abeek_rules.sql:ro
       - ../backend/seed/departments/computer_engineering/bsm.sql:/docker-entrypoint-initdb.d/04-computer_engineering_bsm.sql:ro
       - ../backend/seed/departments/computer_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/05-computer_engineering_curriculum.sql:ro
-    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+      - ../backend/seed/departments/nano_materials_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/06-nano_materials_abeek_rules.sql:ro
+      - ../backend/seed/departments/nano_materials_engineering/msc.sql:/docker-entrypoint-initdb.d/07-nano_materials_msc.sql:ro
+      - ../backend/seed/departments/nano_materials_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/08-nano_materials_curriculum.sql:ro
+    # MySQL charset — 서버 옵션만 허용 (아래 2개만)
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    # ❌ character-set-client, connection, results 절대 넣지 마
+    # 이건 세션 옵션이라 서버 시작에 넣으면 크래시남
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD:-root}"]
       interval: 5s
