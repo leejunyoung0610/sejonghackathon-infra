@@ -23,6 +23,12 @@ services:
       - ../backend/seed/departments/nano_materials_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/06-nano_materials_abeek_rules.sql:ro
       - ../backend/seed/departments/nano_materials_engineering/msc.sql:/docker-entrypoint-initdb.d/07-nano_materials_msc.sql:ro
       - ../backend/seed/departments/nano_materials_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/08-nano_materials_curriculum.sql:ro
+      - ../backend/seed/departments/software_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/09-software_engineering_abeek_rules.sql:ro
+      - ../backend/seed/departments/software_engineering/bsm.sql:/docker-entrypoint-initdb.d/10-software_engineering_bsm.sql:ro
+      - ../backend/seed/departments/software_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/11-software_engineering_curriculum.sql:ro
+      - ../backend/seed/departments/architectural_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/12-architectural_engineering_abeek_rules.sql:ro
+      - ../backend/seed/departments/architectural_engineering/msc.sql:/docker-entrypoint-initdb.d/13-architectural_engineering_msc.sql:ro
+      - ../backend/seed/departments/architectural_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/14-architectural_engineering_curriculum.sql:ro
     # MySQL charset — 서버 옵션만 허용 (아래 2개만)
     command:
       - --character-set-server=utf8mb4
