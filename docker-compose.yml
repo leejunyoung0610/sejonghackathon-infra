@@ -32,6 +32,9 @@ services:
       - ../backend/seed/departments/civil_environmental_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/15-civil_environmental_engineering_abeek_rules.sql:ro
       - ../backend/seed/departments/civil_environmental_engineering/msc.sql:/docker-entrypoint-initdb.d/16-civil_environmental_engineering_msc.sql:ro
       - ../backend/seed/departments/civil_environmental_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/17-civil_environmental_engineering_curriculum.sql:ro
+      - ../backend/seed/departments/environmental_convergence_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/18-environmental_convergence_engineering_abeek_rules.sql:ro
+      - ../backend/seed/departments/environmental_convergence_engineering/msc.sql:/docker-entrypoint-initdb.d/19-environmental_convergence_engineering_msc.sql:ro
+      - ../backend/seed/departments/environmental_convergence_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/20-environmental_convergence_engineering_curriculum.sql:ro
     # MySQL charset — 서버 옵션만 허용 (아래 2개만)
     command:
       - --character-set-server=utf8mb4
