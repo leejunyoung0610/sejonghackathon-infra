@@ -15,6 +15,10 @@ services:
       - "${MYSQL_PORT:-3306}:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+      - ../backend/seed/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ../backend/seed/abeek_rules.sql:/docker-entrypoint-initdb.d/02-abeek_rules.sql:ro
+      - ../backend/seed/curriculum_courses.sql:/docker-entrypoint-initdb.d/03-curriculum_courses.sql:ro
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD:-root}"]
       interval: 5s
@@ -44,11 +48,11 @@ services:
     volumes:
       - ../backend:/app
     environment:
-      DATABASE_URL: mysql+pymysql://${MYSQL_USER:-app}:${MYSQL_PASSWORD:-app}@db:3306/${MYSQL_DATABASE:-sejonghackathon}
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/${MYSQL_DATABASE:-sejonghackathon}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-app}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-app}
       AI_SERVER_URL: http://ai:8000
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
-      SECRET_KEY: ${SECRET_KEY:-dev-secret-change-me}
-      WATCHFILES_FORCE_POLLING: "true"
     depends_on:
       db:
         condition: service_healthy
