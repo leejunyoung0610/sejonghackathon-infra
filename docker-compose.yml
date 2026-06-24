@@ -29,6 +29,9 @@ services:
       - ../backend/seed/departments/architectural_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/12-architectural_engineering_abeek_rules.sql:ro
       - ../backend/seed/departments/architectural_engineering/msc.sql:/docker-entrypoint-initdb.d/13-architectural_engineering_msc.sql:ro
       - ../backend/seed/departments/architectural_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/14-architectural_engineering_curriculum.sql:ro
+      - ../backend/seed/departments/civil_environmental_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/15-civil_environmental_engineering_abeek_rules.sql:ro
+      - ../backend/seed/departments/civil_environmental_engineering/msc.sql:/docker-entrypoint-initdb.d/16-civil_environmental_engineering_msc.sql:ro
+      - ../backend/seed/departments/civil_environmental_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/17-civil_environmental_engineering_curriculum.sql:ro
     # MySQL charset — 서버 옵션만 허용 (아래 2개만)
     command:
       - --character-set-server=utf8mb4
