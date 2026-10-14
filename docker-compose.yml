@@ -56,8 +56,10 @@ services:
       - --collation-server=utf8mb4_unicode_ci
     # ❌ character-set-client, connection, results 절대 넣지 마
     # 이건 세션 옵션이라 서버 시작에 넣으면 크래시남
+    # 비밀번호를 명령행 인자로 넘기지 않고 컨테이너 환경변수(MYSQL_PWD)로 전달한다.
+    # TCP(127.0.0.1)로 확인해 initdb(시드 적재) 중의 임시 서버(skip-networking)를 healthy로 보지 않는다.
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD:-root}"]
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" mysqladmin ping --protocol=tcp -h 127.0.0.1 -uroot --silent"]
       interval: 5s
       timeout: 5s
       retries: 15
