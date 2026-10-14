@@ -85,8 +85,7 @@ services:
     restart: unless-stopped
     ports:
       - "${BACKEND_PORT:-8001}:8001"
-    volumes:
-      - ../backend:/app
+    # 소스 폴더를 /app에 바인드 마운트하면 이미지의 /app/app.jar가 가려져 기동에 실패하므로 마운트하지 않는다.
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/${MYSQL_DATABASE:-sejonghackathon}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
       SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-app}
