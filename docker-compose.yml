@@ -63,7 +63,10 @@ services:
       retries: 15
       start_period: 20s
 
+  # AI 서버는 비공개 팀 저장소라 기본 실행에서 제외한다. ABEEK 판정에는 필요 없고,
+  # backend /api/health 의 aiReachable 표시에만 쓰인다. 필요하면: docker compose --profile ai up --build
   ai:
+    profiles: ["ai"]
     build:
       context: ../AI
       dockerfile: Dockerfile
@@ -93,8 +96,6 @@ services:
     depends_on:
       db:
         condition: service_healthy
-      ai:
-        condition: service_started
 
   front:
     build:
