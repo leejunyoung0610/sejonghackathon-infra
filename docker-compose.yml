@@ -1,6 +1,10 @@
-# sejonghackathon — 전체 스택 (주제/기능 확정 전 스켈레톤)
-# 사용: infra 폴더에서 `docker compose up --build`
-# 폴더 구조: sejonghackathon/{front,backend,AI,infra}
+# sejonghackathon — ABEEK 졸업요건 판정 전체 스택 (MySQL + backend + front)
+# 사용: 이 폴더에서 `docker compose up --build`
+# 폴더 구조 (형제 디렉터리, scripts/clone-all.sh 참고):
+#   <작업폴더>/sejonghackathon-infra    ← 이 저장소
+#   <작업폴더>/sejonghackathon-backend
+#   <작업폴더>/sejonghackathon-front
+# 다른 위치에 클론했다면 .env의 BACKEND_DIR / FRONT_DIR로 경로를 바꿀 수 있다.
 
 services:
   db:
@@ -15,41 +19,41 @@ services:
       - "${MYSQL_PORT:-3306}:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-      - ../backend/seed/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
-      - ../backend/seed/shared/liberal_arts.sql:/docker-entrypoint-initdb.d/02-liberal_arts.sql:ro
-      - ../backend/seed/departments/computer_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/03-computer_engineering_abeek_rules.sql:ro
-      - ../backend/seed/departments/computer_engineering/bsm.sql:/docker-entrypoint-initdb.d/04-computer_engineering_bsm.sql:ro
-      - ../backend/seed/departments/computer_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/05-computer_engineering_curriculum.sql:ro
-      - ../backend/seed/departments/nano_materials_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/06-nano_materials_abeek_rules.sql:ro
-      - ../backend/seed/departments/nano_materials_engineering/msc.sql:/docker-entrypoint-initdb.d/07-nano_materials_msc.sql:ro
-      - ../backend/seed/departments/nano_materials_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/08-nano_materials_curriculum.sql:ro
-      - ../backend/seed/departments/software_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/09-software_engineering_abeek_rules.sql:ro
-      - ../backend/seed/departments/software_engineering/bsm.sql:/docker-entrypoint-initdb.d/10-software_engineering_bsm.sql:ro
-      - ../backend/seed/departments/software_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/11-software_engineering_curriculum.sql:ro
-      - ../backend/seed/departments/architectural_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/12-architectural_engineering_abeek_rules.sql:ro
-      - ../backend/seed/departments/architectural_engineering/msc.sql:/docker-entrypoint-initdb.d/13-architectural_engineering_msc.sql:ro
-      - ../backend/seed/departments/architectural_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/14-architectural_engineering_curriculum.sql:ro
-      - ../backend/seed/departments/civil_environmental_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/15-civil_environmental_engineering_abeek_rules.sql:ro
-      - ../backend/seed/departments/civil_environmental_engineering/msc.sql:/docker-entrypoint-initdb.d/16-civil_environmental_engineering_msc.sql:ro
-      - ../backend/seed/departments/civil_environmental_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/17-civil_environmental_engineering_curriculum.sql:ro
-      - ../backend/seed/departments/environmental_convergence_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/18-environmental_convergence_engineering_abeek_rules.sql:ro
-      - ../backend/seed/departments/environmental_convergence_engineering/msc.sql:/docker-entrypoint-initdb.d/19-environmental_convergence_engineering_msc.sql:ro
-      - ../backend/seed/departments/environmental_convergence_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/20-environmental_convergence_engineering_curriculum.sql:ro
-      - ../backend/seed/departments/energy_resources_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/21-energy_resources_engineering_abeek_rules.sql:ro
-      - ../backend/seed/departments/energy_resources_engineering/msc.sql:/docker-entrypoint-initdb.d/22-energy_resources_engineering_msc.sql:ro
-      - ../backend/seed/departments/energy_resources_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/23-energy_resources_engineering_curriculum.sql:ro
-      - ../backend/seed/departments/mechanical_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/24-mechanical_engineering_abeek_rules.sql:ro
-      - ../backend/seed/departments/mechanical_engineering/msc.sql:/docker-entrypoint-initdb.d/25-mechanical_engineering_msc.sql:ro
-      - ../backend/seed/departments/mechanical_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/26-mechanical_engineering_curriculum.sql:ro
-      - ../backend/seed/departments/aerospace_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/27-aerospace_engineering_abeek_rules.sql:ro
-      - ../backend/seed/departments/aerospace_engineering/msc.sql:/docker-entrypoint-initdb.d/28-aerospace_engineering_msc.sql:ro
-      - ../backend/seed/departments/aerospace_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/29-aerospace_engineering_curriculum.sql:ro
-      - ../backend/seed/departments/nuclear_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/30-nuclear_engineering_abeek_rules.sql:ro
-      - ../backend/seed/departments/nuclear_engineering/msc.sql:/docker-entrypoint-initdb.d/31-nuclear_engineering_msc.sql:ro
-      - ../backend/seed/departments/nuclear_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/32-nuclear_engineering_curriculum.sql:ro
-      - ../backend/seed/departments/ai_robotics_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/33-ai_robotics_engineering_abeek_rules.sql:ro
-      - ../backend/seed/departments/ai_robotics_engineering/bsm.sql:/docker-entrypoint-initdb.d/34-ai_robotics_engineering_bsm.sql:ro
-      - ../backend/seed/departments/ai_robotics_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/35-ai_robotics_engineering_curriculum.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/shared/liberal_arts.sql:/docker-entrypoint-initdb.d/02-liberal_arts.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/computer_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/03-computer_engineering_abeek_rules.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/computer_engineering/bsm.sql:/docker-entrypoint-initdb.d/04-computer_engineering_bsm.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/computer_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/05-computer_engineering_curriculum.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/nano_materials_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/06-nano_materials_abeek_rules.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/nano_materials_engineering/msc.sql:/docker-entrypoint-initdb.d/07-nano_materials_msc.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/nano_materials_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/08-nano_materials_curriculum.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/software_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/09-software_engineering_abeek_rules.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/software_engineering/bsm.sql:/docker-entrypoint-initdb.d/10-software_engineering_bsm.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/software_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/11-software_engineering_curriculum.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/architectural_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/12-architectural_engineering_abeek_rules.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/architectural_engineering/msc.sql:/docker-entrypoint-initdb.d/13-architectural_engineering_msc.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/architectural_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/14-architectural_engineering_curriculum.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/civil_environmental_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/15-civil_environmental_engineering_abeek_rules.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/civil_environmental_engineering/msc.sql:/docker-entrypoint-initdb.d/16-civil_environmental_engineering_msc.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/civil_environmental_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/17-civil_environmental_engineering_curriculum.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/environmental_convergence_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/18-environmental_convergence_engineering_abeek_rules.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/environmental_convergence_engineering/msc.sql:/docker-entrypoint-initdb.d/19-environmental_convergence_engineering_msc.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/environmental_convergence_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/20-environmental_convergence_engineering_curriculum.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/energy_resources_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/21-energy_resources_engineering_abeek_rules.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/energy_resources_engineering/msc.sql:/docker-entrypoint-initdb.d/22-energy_resources_engineering_msc.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/energy_resources_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/23-energy_resources_engineering_curriculum.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/mechanical_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/24-mechanical_engineering_abeek_rules.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/mechanical_engineering/msc.sql:/docker-entrypoint-initdb.d/25-mechanical_engineering_msc.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/mechanical_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/26-mechanical_engineering_curriculum.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/aerospace_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/27-aerospace_engineering_abeek_rules.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/aerospace_engineering/msc.sql:/docker-entrypoint-initdb.d/28-aerospace_engineering_msc.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/aerospace_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/29-aerospace_engineering_curriculum.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/nuclear_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/30-nuclear_engineering_abeek_rules.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/nuclear_engineering/msc.sql:/docker-entrypoint-initdb.d/31-nuclear_engineering_msc.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/nuclear_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/32-nuclear_engineering_curriculum.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/ai_robotics_engineering/abeek_rules.sql:/docker-entrypoint-initdb.d/33-ai_robotics_engineering_abeek_rules.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/ai_robotics_engineering/bsm.sql:/docker-entrypoint-initdb.d/34-ai_robotics_engineering_bsm.sql:ro
+      - ${BACKEND_DIR:-../sejonghackathon-backend}/seed/departments/ai_robotics_engineering/curriculum_courses.sql:/docker-entrypoint-initdb.d/35-ai_robotics_engineering_curriculum.sql:ro
     # MySQL charset — 서버 옵션만 허용 (아래 2개만)
     command:
       - --character-set-server=utf8mb4
@@ -70,19 +74,19 @@ services:
   ai:
     profiles: ["ai"]
     build:
-      context: ../AI
+      context: ${AI_DIR:-../AI}
       dockerfile: Dockerfile
     restart: unless-stopped
     ports:
       - "${AI_PORT:-8000}:8000"
     volumes:
-      - ../AI:/app
+      - ${AI_DIR:-../AI}:/app
     environment:
       WATCHFILES_FORCE_POLLING: "true"
 
   backend:
     build:
-      context: ../backend
+      context: ${BACKEND_DIR:-../sejonghackathon-backend}
       dockerfile: Dockerfile
     restart: unless-stopped
     ports:
@@ -100,13 +104,13 @@ services:
 
   front:
     build:
-      context: ../front
+      context: ${FRONT_DIR:-../sejonghackathon-front}
       dockerfile: Dockerfile
     restart: unless-stopped
     ports:
       - "${FRONT_PORT:-5173}:5173"
     volumes:
-      - ../front:/app
+      - ${FRONT_DIR:-../sejonghackathon-front}:/app
       - front_node_modules:/app/node_modules
     environment:
       VITE_PROXY_TARGET: http://backend:8001
